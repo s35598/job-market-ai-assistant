@@ -15,53 +15,182 @@ from .models import ExtractedSkills
 # Comprehensive skill taxonomy for tech roles
 TECHNICAL_SKILLS = {
     # Programming Languages
-    "python", "java", "javascript", "typescript", "c++", "c#", "go", "rust",
-    "kotlin", "swift", "ruby", "php", "scala", "r", "matlab", "julia",
+    "python",
+    "java",
+    "javascript",
+    "typescript",
+    "c++",
+    "c#",
+    "go",
+    "rust",
+    "kotlin",
+    "swift",
+    "ruby",
+    "php",
+    "scala",
+    "r",
+    "matlab",
+    "julia",
     # Web Technologies
-    "html", "css", "react", "vue", "angular", "node.js", "express", "django",
-    "flask", "fastapi", "spring", "spring boot", "asp.net", "next.js", "svelte",
+    "html",
+    "css",
+    "react",
+    "vue",
+    "angular",
+    "node.js",
+    "express",
+    "django",
+    "flask",
+    "fastapi",
+    "spring",
+    "spring boot",
+    "asp.net",
+    "next.js",
+    "svelte",
     # Data & ML
-    "sql", "nosql", "pandas", "numpy", "scikit-learn", "tensorflow", "pytorch",
-    "keras", "spark", "hadoop", "airflow", "dbt", "mlflow", "hugging face",
-    "transformers", "langchain", "llm", "machine learning", "deep learning",
-    "natural language processing", "nlp", "computer vision", "data analysis",
-    "data engineering", "data science", "etl", "data pipeline",
+    "sql",
+    "nosql",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "tensorflow",
+    "pytorch",
+    "keras",
+    "spark",
+    "hadoop",
+    "airflow",
+    "dbt",
+    "mlflow",
+    "hugging face",
+    "transformers",
+    "langchain",
+    "llm",
+    "machine learning",
+    "deep learning",
+    "natural language processing",
+    "nlp",
+    "computer vision",
+    "data analysis",
+    "data engineering",
+    "data science",
+    "etl",
+    "data pipeline",
     # Databases
-    "postgresql", "mysql", "mongodb", "redis", "elasticsearch", "cassandra",
-    "dynamodb", "sqlite", "oracle", "sql server", "snowflake", "bigquery",
-    "clickhouse", "duckdb",
+    "postgresql",
+    "mysql",
+    "mongodb",
+    "redis",
+    "elasticsearch",
+    "cassandra",
+    "dynamodb",
+    "sqlite",
+    "oracle",
+    "sql server",
+    "snowflake",
+    "bigquery",
+    "clickhouse",
+    "duckdb",
     # Cloud & DevOps
-    "aws", "azure", "gcp", "google cloud", "docker", "kubernetes", "terraform",
-    "ansible", "jenkins", "gitlab ci", "github actions", "ci/cd", "linux",
-    "bash", "shell scripting", "nginx", "apache",
+    "aws",
+    "azure",
+    "gcp",
+    "google cloud",
+    "docker",
+    "kubernetes",
+    "terraform",
+    "ansible",
+    "jenkins",
+    "gitlab ci",
+    "github actions",
+    "ci/cd",
+    "linux",
+    "bash",
+    "shell scripting",
+    "nginx",
+    "apache",
     # Other
-    "git", "rest api", "graphql", "microservices", "agile", "scrum", "jira",
-    "confluence", "api design", "system design", "testing", "unit testing",
-    "pytest", "jest", "selenium", "cypress",
+    "git",
+    "rest api",
+    "graphql",
+    "microservices",
+    "agile",
+    "scrum",
+    "jira",
+    "confluence",
+    "api design",
+    "system design",
+    "testing",
+    "unit testing",
+    "pytest",
+    "jest",
+    "selenium",
+    "cypress",
 }
 
 SOFT_SKILLS = {
-    "communication", "teamwork", "problem solving", "critical thinking",
-    "leadership", "time management", "adaptability", "creativity",
-    "attention to detail", "analytical thinking", "collaboration",
-    "presentation skills", "project management", "stakeholder management",
+    "communication",
+    "teamwork",
+    "problem solving",
+    "critical thinking",
+    "leadership",
+    "time management",
+    "adaptability",
+    "creativity",
+    "attention to detail",
+    "analytical thinking",
+    "collaboration",
+    "presentation skills",
+    "project management",
+    "stakeholder management",
 }
 
 TOOLS = {
-    "vs code", "visual studio", "intellij", "pycharm", "jupyter", "postman",
-    "figma", "tableau", "power bi", "looker", "metabase", "grafana",
-    "prometheus", "datadog", "splunk", "new relic", "sentry",
+    "vs code",
+    "visual studio",
+    "intellij",
+    "pycharm",
+    "jupyter",
+    "postman",
+    "figma",
+    "tableau",
+    "power bi",
+    "looker",
+    "metabase",
+    "grafana",
+    "prometheus",
+    "datadog",
+    "splunk",
+    "new relic",
+    "sentry",
 }
 
 LANGUAGES = {
-    "english", "polish", "german", "french", "spanish", "mandarin",
-    "japanese", "korean", "russian", "portuguese", "italian",
+    "english",
+    "polish",
+    "german",
+    "french",
+    "spanish",
+    "mandarin",
+    "japanese",
+    "korean",
+    "russian",
+    "portuguese",
+    "italian",
 }
 
 CERTIFICATIONS = {
-    "aws certified", "azure certified", "gcp certified", "kubernetes certified",
-    "pmp", "scrum master", "data engineer", "machine learning engineer",
-    "solutions architect", "devops engineer", "security+", "cissp",
+    "aws certified",
+    "azure certified",
+    "gcp certified",
+    "kubernetes certified",
+    "pmp",
+    "scrum master",
+    "data engineer",
+    "machine learning engineer",
+    "solutions architect",
+    "devops engineer",
+    "security+",
+    "cissp",
 }
 
 
@@ -140,7 +269,7 @@ def get_skill_embeddings() -> dict[str, list[float]]:
     model = get_embedding_model()
     all_skills = list(TECHNICAL_SKILLS | SOFT_SKILLS | TOOLS)
     embeddings = model.encode(all_skills, convert_to_numpy=True)
-    return dict(zip(all_skills, embeddings.tolist()))
+    return dict(zip(all_skills, embeddings.tolist(), strict=False))
 
 
 def extract_skills_semantic(
@@ -201,7 +330,7 @@ def extract_skills_hybrid(text: str) -> ExtractedSkills:
         semantic_skills = extract_skills_semantic(text, threshold=0.65)
 
         # Add semantic matches that weren't caught by rules
-        all_rule_skills = set(s.lower() for s in rule_based.all_skills())
+        all_rule_skills = {s.lower() for s in rule_based.all_skills()}
 
         for skill in semantic_skills:
             if skill.lower() not in all_rule_skills:
@@ -234,8 +363,8 @@ def calculate_skill_overlap(
     Returns:
         Tuple of (matched_skills, missing_skills, overlap_score)
     """
-    set1 = set(s.lower() for s in skills1)
-    set2 = set(s.lower() for s in skills2)
+    set1 = {s.lower() for s in skills1}
+    set2 = {s.lower() for s in skills2}
 
     matched = set1 & set2
     missing = set2 - set1

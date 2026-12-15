@@ -41,10 +41,12 @@ class OpenAIProvider(LLMProvider):
 
         messages = []
         if context:
-            messages.append({
-                "role": "system",
-                "content": f"Use this context to answer questions:\n\n{context}",
-            })
+            messages.append(
+                {
+                    "role": "system",
+                    "content": f"Use this context to answer questions:\n\n{context}",
+                }
+            )
         messages.append({"role": "user", "content": prompt})
 
         response = client.chat.completions.create(
@@ -168,7 +170,7 @@ class FallbackProvider(LLMProvider):
         # Default: summarize the context
         return self._summarize_context(context)
 
-    def _answer_skill_question(self, prompt: str, context: str) -> str:
+    def _answer_skill_question(self, prompt: str, context: str) -> str:  # noqa: ARG002
         """Answer questions about skills."""
         # Extract skills from context
         skills = []

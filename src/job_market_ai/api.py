@@ -36,7 +36,7 @@ state = AppState()
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(app: FastAPI):  # noqa: ARG001
     """Initialize resources on startup."""
     # Initialize database
     state.db = JobDatabase()
@@ -81,12 +81,14 @@ app.add_middleware(
 # Request/Response models
 class QueryRequest(BaseModel):
     """Request for RAG query."""
+
     question: str
     top_k: int = 5
 
 
 class SearchRequest(BaseModel):
     """Request for job search."""
+
     query: str
     location: str | None = None
     seniority: str | None = None
@@ -95,12 +97,14 @@ class SearchRequest(BaseModel):
 
 class CVMatchRequest(BaseModel):
     """Request for CV matching with text input."""
+
     cv_text: str
     top_k: int = 10
 
 
 class SearchResult(BaseModel):
     """Search result with job and score."""
+
     job: JobPosting
     score: float
 
@@ -133,7 +137,7 @@ async def list_jobs(
         limit=limit + offset,
     )
 
-    return postings[offset:offset + limit]
+    return postings[offset : offset + limit]
 
 
 @app.get("/jobs/{job_id}", response_model=JobPosting)

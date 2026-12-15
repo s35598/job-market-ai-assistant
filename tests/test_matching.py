@@ -2,7 +2,6 @@
 Tests for CV to job matching functionality.
 """
 
-
 from job_market_ai.cv_parser import parse_cv
 from job_market_ai.matcher import JobMatcher
 from job_market_ai.models import CVData, ExtractedSkills
@@ -52,12 +51,12 @@ class TestJobMatcher:
         assert len(results) >= 1
         result = results[0]
 
-        assert hasattr(result, 'job')
-        assert hasattr(result, 'overall_score')
-        assert hasattr(result, 'skill_match_score')
-        assert hasattr(result, 'semantic_similarity')
-        assert hasattr(result, 'matched_skills')
-        assert hasattr(result, 'missing_skills')
+        assert hasattr(result, "job")
+        assert hasattr(result, "overall_score")
+        assert hasattr(result, "skill_match_score")
+        assert hasattr(result, "semantic_similarity")
+        assert hasattr(result, "matched_skills")
+        assert hasattr(result, "missing_skills")
 
     def test_scores_in_valid_range(self, sample_postings, sample_cv_text):
         cv_data = parse_cv(sample_cv_text)
@@ -100,10 +99,10 @@ class TestSkillGapAnalysis:
 
         report = matcher.analyze_skill_gaps(cv_data, postings=sample_postings)
 
-        assert hasattr(report, 'cv_skills')
-        assert hasattr(report, 'missing_skills')
-        assert hasattr(report, 'recommendations')
-        assert hasattr(report, 'summary')
+        assert hasattr(report, "cv_skills")
+        assert hasattr(report, "missing_skills")
+        assert hasattr(report, "recommendations")
+        assert hasattr(report, "summary")
 
     def test_missing_skills_have_demand_info(self, sample_postings, sample_cv_text):
         cv_data = parse_cv(sample_cv_text)
@@ -112,11 +111,11 @@ class TestSkillGapAnalysis:
         report = matcher.analyze_skill_gaps(cv_data, postings=sample_postings)
 
         for gap in report.missing_skills[:3]:
-            assert hasattr(gap, 'skill')
-            assert hasattr(gap, 'demand_count')
-            assert hasattr(gap, 'demand_percentage')
-            assert hasattr(gap, 'priority')
-            assert gap.priority in ('high', 'medium', 'low')
+            assert hasattr(gap, "skill")
+            assert hasattr(gap, "demand_count")
+            assert hasattr(gap, "demand_percentage")
+            assert hasattr(gap, "priority")
+            assert gap.priority in ("high", "medium", "low")
 
     def test_summary_is_string(self, sample_postings, sample_cv_text):
         cv_data = parse_cv(sample_cv_text)

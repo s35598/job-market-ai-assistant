@@ -52,8 +52,7 @@ def compute_market_analytics(
         location_counter[posting.location] += 1
 
     roles_by_city = [
-        {"location": loc, "count": count}
-        for loc, count in location_counter.most_common(10)
+        {"location": loc, "count": count} for loc, count in location_counter.most_common(10)
     ]
 
     # Salary ranges by role
@@ -70,12 +69,14 @@ def compute_market_analytics(
         if len(salaries) >= 2:  # Only include roles with enough data
             avg_min = sum(s[0] for s in salaries) / len(salaries)
             avg_max = sum(s[1] for s in salaries) / len(salaries)
-            salary_ranges.append({
-                "role": role,
-                "avg_min": round(avg_min),
-                "avg_max": round(avg_max),
-                "count": len(salaries),
-            })
+            salary_ranges.append(
+                {
+                    "role": role,
+                    "avg_min": round(avg_min),
+                    "avg_max": round(avg_max),
+                    "count": len(salaries),
+                }
+            )
 
     salary_ranges.sort(key=lambda x: x["avg_max"], reverse=True)
 
@@ -156,17 +157,19 @@ def create_salary_chart(analytics: MarketAnalytics) -> go.Figure:
     fig = go.Figure()
 
     for _, row in df.iterrows():
-        fig.add_trace(go.Bar(
-            name=row["role"],
-            x=[row["avg_max"] - row["avg_min"]],
-            y=[row["role"]],
-            orientation="h",
-            base=row["avg_min"],
-            text=f"{row['avg_min']:,.0f} - {row['avg_max']:,.0f} PLN",
-            textposition="inside",
-            marker_color="steelblue",
-            showlegend=False,
-        ))
+        fig.add_trace(
+            go.Bar(
+                name=row["role"],
+                x=[row["avg_max"] - row["avg_min"]],
+                y=[row["role"]],
+                orientation="h",
+                base=row["avg_min"],
+                text=f"{row['avg_min']:,.0f} - {row['avg_max']:,.0f} PLN",
+                textposition="inside",
+                marker_color="steelblue",
+                showlegend=False,
+            )
+        )
 
     fig.update_layout(
         title="Salary Ranges by Role (PLN/month)",
@@ -243,10 +246,12 @@ def get_skill_trends(
             for skill in posting.skills:
                 all_skills[skill.lower()] += 1
 
-        return pd.DataFrame([
-            {"skill": skill.title(), "count": count}
-            for skill, count in all_skills.most_common(top_n)
-        ])
+        return pd.DataFrame(
+            [
+                {"skill": skill.title(), "count": count}
+                for skill, count in all_skills.most_common(top_n)
+            ]
+        )
 
     # Group by month if dates available
     data = []
@@ -287,17 +292,14 @@ def generate_analytics_summary(analytics: MarketAnalytics) -> str:
     if analytics.salary_ranges:
         avg_min = sum(s["avg_min"] for s in analytics.salary_ranges) / len(analytics.salary_ranges)
         avg_max = sum(s["avg_max"] for s in analytics.salary_ranges) / len(analytics.salary_ranges)
-        summary_parts.append(
-            f"**Average Salary Range:** {avg_min:,.0f} - {avg_max:,.0f} PLN/month"
-        )
+        summary_parts.append(f"**Average Salary Range:** {avg_min:,.0f} - {avg_max:,.0f} PLN/month")
 
     # Seniority
     if analytics.seniority_distribution:
         total = sum(analytics.seniority_distribution.values())
-        junior_intern = (
-            analytics.seniority_distribution.get("junior", 0) +
-            analytics.seniority_distribution.get("intern", 0)
-        )
+        junior_intern = analytics.seniority_distribution.get(
+            "junior", 0
+        ) + analytics.seniority_distribution.get("intern", 0)
         pct = (junior_intern / total) * 100 if total > 0 else 0
         summary_parts.append(
             f"**Entry-Level Opportunities:** {pct:.1f}% of jobs are junior/intern level"

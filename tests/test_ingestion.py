@@ -2,7 +2,6 @@
 Tests for data ingestion and parsing functionality.
 """
 
-
 from job_market_ai.ingestion import (
     extract_salary_range,
     infer_seniority,

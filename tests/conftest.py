@@ -23,8 +23,8 @@ def sample_posting() -> JobPosting:
         seniority="junior",
         employment_type="full-time",
         description="We are looking for a Junior Python Developer to join our team. "
-                    "Experience with Django, FastAPI, and PostgreSQL is preferred. "
-                    "The ideal candidate has knowledge of machine learning and data analysis.",
+        "Experience with Django, FastAPI, and PostgreSQL is preferred. "
+        "The ideal candidate has knowledge of machine learning and data analysis.",
         requirements=["Python programming", "SQL basics", "Git experience"],
         skills=["Python", "Django", "PostgreSQL", "Git", "Machine Learning"],
         salary_min=8000,

@@ -2,7 +2,6 @@
 Tests for skill extraction functionality.
 """
 
-
 from job_market_ai.skills import (
     calculate_skill_overlap,
     extract_skills_hybrid,

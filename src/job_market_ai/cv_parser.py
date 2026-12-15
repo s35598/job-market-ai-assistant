@@ -84,10 +84,7 @@ def estimate_experience_years(text: str) -> float | None:
         total_years = 0.0
         for start, end in matches:
             start_year = int(start)
-            if end in ("present", "current", "now"):
-                end_year = 2024
-            else:
-                end_year = int(end)
+            end_year = 2024 if end in ("present", "current", "now") else int(end)
             total_years += max(0, end_year - start_year)
 
         return total_years if total_years > 0 else None

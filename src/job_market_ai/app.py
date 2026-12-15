@@ -253,7 +253,7 @@ def render_cv_match_tab():
 
         # Display top matches
         st.markdown("### Top Matching Jobs")
-        for i, match in enumerate(matches[:5], 1):
+        for _i, match in enumerate(matches[:5], 1):
             if match.overall_score > 0.7:
                 score_color = "🟢"
             elif match.overall_score > 0.5:
@@ -380,11 +380,13 @@ def main():
     render_sidebar()
 
     # Main tabs
-    tab1, tab2, tab3 = st.tabs([
-        "🔍 Search / Ask",
-        "📄 CV Match",
-        "📊 Market Analytics",
-    ])
+    tab1, tab2, tab3 = st.tabs(
+        [
+            "🔍 Search / Ask",
+            "📄 CV Match",
+            "📊 Market Analytics",
+        ]
+    )
 
     with tab1:
         render_search_tab()

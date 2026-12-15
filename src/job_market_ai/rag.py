@@ -82,7 +82,7 @@ class RAGEngine:
         if not results:
             return RAGResponse(
                 answer="I couldn't find any relevant job postings for your question. "
-                       "Try rephrasing or asking about different skills or roles.",
+                "Try rephrasing or asking about different skills or roles.",
                 sources=[],
                 confidence=0.0,
                 is_fallback=True,

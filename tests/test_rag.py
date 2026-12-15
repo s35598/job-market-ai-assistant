@@ -2,7 +2,6 @@
 Tests for RAG (Retrieval-Augmented Generation) functionality.
 """
 
-
 from job_market_ai.embeddings import EmbeddingService, JobVectorIndex
 from job_market_ai.llm import FallbackProvider, format_postings_for_context
 from job_market_ai.rag import RAGEngine
@@ -154,7 +153,7 @@ class TestJobVectorIndex:
 
         results = index.search("Python developer", k=3)
 
-        for posting, score in results:
+        for _posting, score in results:
             assert 0 <= score <= 1
 
     def test_relevant_results_ranked_higher(self, sample_postings):
@@ -181,10 +180,10 @@ class TestRAGEngine:
 
         response = engine.query("What Python jobs are available?")
 
-        assert hasattr(response, 'answer')
-        assert hasattr(response, 'sources')
-        assert hasattr(response, 'confidence')
-        assert hasattr(response, 'is_fallback')
+        assert hasattr(response, "answer")
+        assert hasattr(response, "sources")
+        assert hasattr(response, "confidence")
+        assert hasattr(response, "is_fallback")
 
     def test_query_includes_sources(self, sample_postings):
         index = JobVectorIndex()
@@ -195,7 +194,7 @@ class TestRAGEngine:
         response = engine.query("Python developer jobs in Warsaw")
 
         # Should return sources (may be empty if threshold not met)
-        assert hasattr(response, 'sources')
+        assert hasattr(response, "sources")
         assert isinstance(response.sources, list)
 
     def test_fallback_mode_works(self, sample_postings):

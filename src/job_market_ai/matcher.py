@@ -86,9 +86,9 @@ class JobMatcher:
 
             # Calculate overall score (weighted combination)
             overall_score = (
-                0.4 * skill_score +
-                0.4 * semantic_score +
-                0.2 * self._seniority_match_score(cv_data, posting)
+                0.4 * skill_score
+                + 0.4 * semantic_score
+                + 0.2 * self._seniority_match_score(cv_data, posting)
             )
 
             # Generate explanation
@@ -99,15 +99,17 @@ class JobMatcher:
                 missing,
             )
 
-            results.append(MatchResult(
-                job=posting,
-                overall_score=overall_score,
-                skill_match_score=skill_score,
-                semantic_similarity=semantic_score,
-                matched_skills=matched,
-                missing_skills=missing,
-                explanation=explanation,
-            ))
+            results.append(
+                MatchResult(
+                    job=posting,
+                    overall_score=overall_score,
+                    skill_match_score=skill_score,
+                    semantic_similarity=semantic_score,
+                    matched_skills=matched,
+                    missing_skills=missing,
+                    explanation=explanation,
+                )
+            )
 
         # Sort by overall score
         results.sort(key=lambda x: x.overall_score, reverse=True)
@@ -136,7 +138,7 @@ class JobMatcher:
                 raise RuntimeError("Either postings or database must be provided")
             postings = self.db.get_all_postings()
 
-        cv_skills = set(s.lower() for s in cv_data.skills.all_skills())
+        cv_skills = {s.lower() for s in cv_data.skills.all_skills()}
 
         # Count skill demand across all postings
         skill_demand: Counter = Counter()
@@ -153,12 +155,14 @@ class JobMatcher:
                 pct = (count / total_jobs) * 100
                 if pct >= min_demand_pct:
                     priority = self._calculate_priority(pct)
-                    missing_skills.append(SkillGap(
-                        skill=skill.title(),
-                        demand_count=count,
-                        demand_percentage=round(pct, 1),
-                        priority=priority,
-                    ))
+                    missing_skills.append(
+                        SkillGap(
+                            skill=skill.title(),
+                            demand_count=count,
+                            demand_percentage=round(pct, 1),
+                            priority=priority,
+                        )
+                    )
 
         # Generate recommendations
         recommendations = self._generate_recommendations(missing_skills[:10])
@@ -220,7 +224,7 @@ class JobMatcher:
         if missing and len(missing) <= 3:
             parts.append(f"Consider learning: {', '.join(missing)}")
         elif missing:
-            parts.append(f"Skills to develop: {', '.join(missing[:3])} and {len(missing)-3} more")
+            parts.append(f"Skills to develop: {', '.join(missing[:3])} and {len(missing) - 3} more")
 
         if semantic_score >= 0.7:
             parts.append("Strong overall profile fit")
@@ -253,9 +257,7 @@ class JobMatcher:
 
         if medium_priority:
             skills = ", ".join(s.skill for s in medium_priority[:3])
-            recommendations.append(
-                f"Also consider: {skills} to broaden your opportunities."
-            )
+            recommendations.append(f"Also consider: {skills} to broaden your opportunities.")
 
         # Add specific advice based on skill types
         tech_missing = [s.skill.lower() for s in top_missing[:10]]
@@ -266,9 +268,7 @@ class JobMatcher:
             )
 
         if any(s in tech_missing for s in ["docker", "kubernetes", "aws", "gcp"]):
-            recommendations.append(
-                "Consider cloud/DevOps skills to increase your marketability."
-            )
+            recommendations.append("Consider cloud/DevOps skills to increase your marketability.")
 
         ml_skills = ["machine learning", "deep learning", "pytorch", "tensorflow"]
         if any(s in tech_missing for s in ml_skills):

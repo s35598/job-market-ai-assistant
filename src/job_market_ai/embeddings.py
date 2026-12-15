@@ -138,7 +138,7 @@ class FAISSVectorStore(VectorStore):
 
         # Map back to IDs
         results = []
-        for idx, score in zip(indices[0], scores[0]):
+        for idx, score in zip(indices[0], scores[0], strict=False):
             if idx >= 0 and idx in self.id_map:
                 results.append((self.id_map[idx], float(score)))
 
@@ -203,7 +203,7 @@ class ChromaVectorStore(VectorStore):
         # ChromaDB returns distances, convert to similarity
         return [
             (id_, 1 - dist)  # cosine distance to similarity
-            for id_, dist in zip(results["ids"][0], results["distances"][0])
+            for id_, dist in zip(results["ids"][0], results["distances"][0], strict=False)
         ]
 
     def save(self, path: Path) -> None:

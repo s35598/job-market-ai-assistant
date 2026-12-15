@@ -16,7 +16,7 @@ from .rag import RAGEngine
 console = Console()
 
 
-def cmd_ingest(args):
+def cmd_ingest(args):  # noqa: ARG001
     """Ingest sample data into database."""
     console.print("[bold]Ingesting sample data...[/bold]")
 
@@ -116,7 +116,7 @@ def cmd_search(args):
     db.close()
 
 
-def cmd_stats(args):
+def cmd_stats(args):  # noqa: ARG001
     """Show database statistics."""
     db = JobDatabase()
 
@@ -147,11 +147,12 @@ def cmd_stats(args):
     db.close()
 
 
-def cmd_serve(args):
+def cmd_serve(args):  # noqa: ARG001
     """Start the API server."""
     console.print("[bold]Starting API server...[/bold]")
 
     from .api import run_api
+
     run_api()
 
 
@@ -160,11 +161,17 @@ def cmd_ui(args):
     import subprocess
 
     console.print("[bold]Starting Streamlit UI...[/bold]")
-    subprocess.run([
-        sys.executable, "-m", "streamlit", "run",
-        "src/job_market_ai/app.py",
-        "--server.port", str(args.port),
-    ])
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "streamlit",
+            "run",
+            "src/job_market_ai/app.py",
+            "--server.port",
+            str(args.port),
+        ]
+    )
 
 
 def main():
